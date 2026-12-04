@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MinhaAgenda.ItemFormPage"
+             Title="Novo item">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <!-- ===== CORES ===== -->
+            <Color x:Key="MarromEspresso">#3B2A20</Color>
+            <Color x:Key="MarromEscuro">#2A1D16</Color>
+            <Color x:Key="AzulPrincipal">#2563C9</Color>
+            <Color x:Key="FundoPagina">#F7F3EF</Color>
+            <Color x:Key="FundoCampo">#FBF8F5</Color>
+            <Color x:Key="FundoSegmento">#F1EAE3</Color>
+            <Color x:Key="TextoPrincipal">#3B2A20</Color>
+            <Color x:Key="TextoSecundario">#6B5A4E</Color>
+            <Color x:Key="ErroVermelho">#B3261E</Color>
+            <Color x:Key="BordaBotao">#DCCFC4</Color>
+            <SolidColorBrush x:Key="BordaCartaoBrush" Color="#E6DDD5" />
+
+            <!-- ===== BOTÕES ===== -->
+            <Style x:Key="BotaoBaseStyle" TargetType="Button">
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="44" />
+                <Setter Property="Padding" Value="18,0" />
+                <Setter Property="ContentLayout" Value="Left,8" />
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="Opacity" Value="0.85" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <Style x:Key="BotaoPrimarioStyle" TargetType="Button" BasedOn="{StaticResource BotaoBaseStyle}">
+                <Setter Property="BackgroundColor" Value="{StaticResource AzulPrincipal}" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+
+            <Style x:Key="BotaoSecundarioStyle" TargetType="Button" BasedOn="{StaticResource BotaoBaseStyle}">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="TextColor" Value="{StaticResource TextoPrincipal}" />
+                <Setter Property="BorderColor" Value="{StaticResource BordaBotao}" />
+                <Setter Property="BorderWidth" Value="1" />
+            </Style>
+
+            <Style x:Key="BotaoPerigoStyle" TargetType="Button" BasedOn="{StaticResource BotaoBaseStyle}">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="TextColor" Value="{StaticResource ErroVermelho}" />
+                <Setter Property="BorderColor" Value="#E7BDB6" />
+                <Setter Property="BorderWidth" Value="1" />
+            </Style>
+
+            <!-- ===== CARTÃO, RÓTULOS, CAMPOS E ERROS ===== -->
+            <Style x:Key="CartaoStyle" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="Stroke" Value="{StaticResource BordaCartaoBrush}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Padding" Value="32" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="20" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="RotuloCampoStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource TextoPrincipal}" />
+            </Style>
+
+            <Style x:Key="ErroCampoStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{StaticResource ErroVermelho}" />
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+
+            <Style x:Key="CampoEntryStyle" TargetType="Entry">
+                <Setter Property="HeightRequest" Value="44" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource TextoPrincipal}" />
+                <Setter Property="PlaceholderColor" Value="#8A7A6D" />
+                <Setter Property="BackgroundColor" Value="{StaticResource FundoCampo}" />
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <!-- ===== GRID RAIZ: fundo da página com o cartão do formulário ===== -->
+    <Grid x:Name="RaizGrid"
+          BackgroundColor="{StaticResource FundoPagina}"
+          Padding="32">
+
+        <ScrollView x:Name="FormularioScroll">
+
+            <Border x:Name="FormularioBorder"
+                    Style="{StaticResource CartaoStyle}"
+                    WidthRequest="640"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Start"
+                    Margin="0,8">
+
+                <!-- Grid do formulário: uma linha por bloco -->
+                <Grid x:Name="FormularioGrid"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                      RowSpacing="20">
+
+                    <!-- Linha 0: título da tela -->
+                    <VerticalStackLayout x:Name="CabecalhoStack" Grid.Row="0" Spacing="4">
+                        <Label x:Name="TituloPaginaLabel"
+                               Text="Novo item"
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextoPrincipal}" />
+                        <Label x:Name="SubtituloPaginaLabel"
+                               Text="Preencha os dados abaixo e clique em Salvar."
+                               FontSize="14"
+                               TextColor="{StaticResource TextoSecundario}" />
+                    </VerticalStackLayout>
+
+                    <!-- Linha 1: tipo (Tarefa | Evento) -->
+                    <VerticalStackLayout x:Name="TipoStack" Grid.Row="1" Spacing="6">
+                        <Label Text="Tipo" Style="{StaticResource RotuloCampoStyle}" />
+                        <Border x:Name="TipoSegmentoBorder"
+                                BackgroundColor="{StaticResource FundoSegmento}"
+                                StrokeThickness="0"
+                                Padding="4">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+                                <Button x:Name="TarefaTipoButton"
+                                        Grid.Column="0"
+                                        Text="Tarefa"
+                                        Style="{StaticResource BotaoBaseStyle}"
+                                        HeightRequest="38"
+                                        CornerRadius="9"
+                                        ContentLayout="Left,8"
+                                        HorizontalOptions="Fill"
+                                        Clicked="OnTipoButtonClicked">
+                                    <Button.ImageSource>
+                                        <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE73E;"
+                                                         Color="{StaticResource TextoPrincipal}" Size="16" />
+                                    </Button.ImageSource>
+                                </Button>
+                                <Button x:Name="EventoTipoButton"
+                                        Grid.Column="1"
+                                        Text="Evento"
+                                        Style="{StaticResource BotaoBaseStyle}"
+                                        HeightRequest="38"
+                                        CornerRadius="9"
+                                        ContentLayout="Left,8"
+                                        HorizontalOptions="Fill"
+                                        Clicked="OnTipoButtonClicked">
+                                    <Button.ImageSource>
+                                        <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE787;"
+                                                         Color="{StaticResource TextoPrincipal}" Size="16" />
+                                    </Button.ImageSource>
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Linha 2: título -->
+                    <VerticalStackLayout x:Name="TituloStack" Grid.Row="2" Spacing="6">
+                        <Label Text="Título" Style="{StaticResource RotuloCampoStyle}" />
+                        <Entry x:Name="TituloEntry"
+                               Placeholder="Ex.: Entregar Projeto Integrador"
+                               MaxLength="80"
+                               Style="{StaticResource CampoEntryStyle}"
+                               TextChanged="OnTituloTextChanged" />
+                        <Label x:Name="TituloErroLabel" Style="{StaticResource ErroCampoStyle}" />
+                    </VerticalStackLayout>
+
+                    <!-- Linha 3: descrição -->
+                    <VerticalStackLayout x:Name="DescricaoStack" Grid.Row="3" Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Descrição" Style="{StaticResource RotuloCampoStyle}" />
+                            <Label x:Name="DescricaoContadorLabel"
+                                   Grid.Column="1"
+                                   Text="0/300"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextoSecundario}" />
+                        </Grid>
+                        <Editor x:Name="DescricaoEditor"
+                                Placeholder="Detalhes da tarefa ou do evento (opcional)"
+                                PlaceholderColor="#8A7A6D"
+                                HeightRequest="100"
+                                FontSize="14"
+                                MaxLength="300"
+                                TextColor="{StaticResource TextoPrincipal}"
+                                BackgroundColor="{StaticResource FundoCampo}"
+                                TextChanged="OnDescricaoTextChanged" />
+                        <Label x:Name="DescricaoErroLabel" Style="{StaticResource ErroCampoStyle}" />
+                    </VerticalStackLayout>
+
+                    <!-- Linha 4: data -->
+                    <VerticalStackLayout x:Name="DataStack" Grid.Row="4" Spacing="6">
+                        <Label Text="Data" Style="{StaticResource RotuloCampoStyle}" />
+                        <DatePicker x:Name="DataDatePicker"
+                                    Format="dd/MM/yyyy"
+                                    WidthRequest="220"
+                                    HorizontalOptions="Start"
+                                    TextColor="{StaticResource TextoPrincipal}"
+                                    DateSelected="OnDataSelected" />
+                        <Label x:Name="DataErroLabel" Style="{StaticResource ErroCampoStyle}" />
+                    </VerticalStackLayout>
+
+                    <!-- Linha 5: separador -->
+                    <BoxView x:Name="SeparadorBox"
+                             Grid.Row="5"
+                             HeightRequest="1"
+                             Color="#E6DDD5" />
+
+                    <!-- Linha 6: botões -->
+                    <Grid x:Name="BotoesGrid"
+                          Grid.Row="6"
+                          ColumnDefinitions="Auto,Auto,*,Auto,Auto"
+                          ColumnSpacing="10">
+
+                        <Button x:Name="ExcluirButton"
+                                Grid.Column="0"
+                                Text="Excluir"
+                                Style="{StaticResource BotaoPerigoStyle}"
+                                Clicked="OnExcluirButtonClicked">
+                            <Button.ImageSource>
+                                <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE74D;"
+                                                 Color="{StaticResource ErroVermelho}" Size="16" />
+                            </Button.ImageSource>
+                        </Button>
+
+                        <Button x:Name="ConverterButton"
+                                Grid.Column="1"
+                                Text="Converter em evento"
+                                Style="{StaticResource BotaoSecundarioStyle}"
+                                Clicked="OnConverterButtonClicked">
+                            <Button.ImageSource>
+                                <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE8AB;"
+                                                 Color="{StaticResource TextoPrincipal}" Size="16" />
+                            </Button.ImageSource>
+                        </Button>
+
+                        <Button x:Name="CancelarButton"
+                                Grid.Column="3"
+                                Text="Cancelar"
+                                Style="{StaticResource BotaoSecundarioStyle}"
+                                Clicked="OnCancelarButtonClicked">
+                            <Button.ImageSource>
+                                <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE711;"
+                                                 Color="{StaticResource TextoPrincipal}" Size="14" />
+                            </Button.ImageSource>
+                        </Button>
+
+                        <Button x:Name="SalvarButton"
+                                Grid.Column="4"
+                                Text="Salvar"
+                                Style="{StaticResource BotaoPrimarioStyle}"
+                                Clicked="OnSalvarButtonClicked">
+                            <Button.ImageSource>
+                                <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE74E;"
+                                                 Color="White" Size="16" />
+                            </Button.ImageSource>
+                        </Button>
+                    </Grid>
+
+                </Grid>
+            </Border>
+        </ScrollView>
+    </Grid>
+</ContentPage>

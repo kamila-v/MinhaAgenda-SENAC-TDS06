@@ -1,0 +1,271 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MinhaAgenda.MainPage"
+             Title="Minha Agenda">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <!-- ===== CORES ===== -->
+            <Color x:Key="MarromEspresso">#3B2A20</Color>
+            <Color x:Key="MarromEscuro">#2A1D16</Color>
+            <Color x:Key="AzulPrincipal">#2563C9</Color>
+            <Color x:Key="FundoPagina">#F7F3EF</Color>
+            <Color x:Key="TextoMenu">#E8DDD3</Color>
+            <Color x:Key="TextoPrincipal">#3B2A20</Color>
+            <Color x:Key="TextoSecundario">#6B5A4E</Color>
+            <Color x:Key="FundoBotaoIcone">#F1EAE3</Color>
+            <SolidColorBrush x:Key="BordaCartaoBrush" Color="#E6DDD5" />
+
+            <!-- ===== ESTILOS DE BOTÃO ===== -->
+            <Style x:Key="BotaoBaseStyle" TargetType="Button">
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="Opacity" Value="0.85" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <Style x:Key="BotaoMenuStyle" TargetType="Button" BasedOn="{StaticResource BotaoBaseStyle}">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="{StaticResource TextoMenu}" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="HeightRequest" Value="46" />
+                <Setter Property="HorizontalOptions" Value="Fill" />
+                <Setter Property="ContentLayout" Value="Left,12" />
+            </Style>
+
+            <Style x:Key="BotaoPrimarioStyle" TargetType="Button" BasedOn="{StaticResource BotaoBaseStyle}">
+                <Setter Property="BackgroundColor" Value="{StaticResource AzulPrincipal}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="HeightRequest" Value="42" />
+                <Setter Property="Padding" Value="18,0" />
+                <Setter Property="ContentLayout" Value="Left,8" />
+            </Style>
+
+            <Style x:Key="BotaoIconeStyle" TargetType="Button" BasedOn="{StaticResource BotaoBaseStyle}">
+                <Setter Property="BackgroundColor" Value="{StaticResource FundoBotaoIcone}" />
+                <Setter Property="HeightRequest" Value="42" />
+                <Setter Property="WidthRequest" Value="42" />
+                <Setter Property="Padding" Value="0" />
+            </Style>
+
+            <!-- ===== ESTILO DE CARTÃO ===== -->
+            <Style x:Key="CartaoStyle" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="Stroke" Value="{StaticResource BordaCartaoBrush}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Padding" Value="32" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="16" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <!-- ===== LAYOUT RAIZ: coluna 0 = menu lateral | coluna 1 = cabeçalho + conteúdo ===== -->
+    <Grid x:Name="RaizGrid"
+          ColumnDefinitions="240,*"
+          BackgroundColor="{StaticResource FundoPagina}">
+
+        <!-- ================= MENU LATERAL ================= -->
+        <Grid x:Name="MenuLateralGrid"
+              Grid.Column="0"
+              RowDefinitions="72,*,Auto"
+              BackgroundColor="{StaticResource MarromEspresso}">
+
+            <!-- Nome do sistema no topo do menu -->
+            <Grid x:Name="NomeSistemaGrid"
+                  Grid.Row="0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="12"
+                  Padding="20,0"
+                  BackgroundColor="{StaticResource MarromEscuro}">
+
+                <Border x:Name="LogoBorder"
+                        Grid.Column="0"
+                        WidthRequest="36"
+                        HeightRequest="36"
+                        BackgroundColor="{StaticResource AzulPrincipal}"
+                        StrokeThickness="0"
+                        VerticalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <Label Text="&#xE787;"
+                           FontFamily="Segoe MDL2 Assets"
+                           FontSize="20"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+
+                <Label x:Name="NomeSistemaLabel"
+                       Grid.Column="1"
+                       Text="Minha Agenda"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Opções de navegação -->
+            <VerticalStackLayout x:Name="NavegacaoStack"
+                                 Grid.Row="1"
+                                 Padding="16,20"
+                                 Spacing="6">
+
+                <Button x:Name="CalendarioButton"
+                        Text="Calendário"
+                        Style="{StaticResource BotaoMenuStyle}"
+                        Clicked="OnMenuButtonClicked">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE787;"
+                                         Color="{StaticResource TextoMenu}" Size="20" />
+                    </Button.ImageSource>
+                </Button>
+
+                <Button x:Name="TarefasButton"
+                        Text="Tarefas"
+                        Style="{StaticResource BotaoMenuStyle}"
+                        Clicked="OnMenuButtonClicked">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE73E;"
+                                         Color="{StaticResource TextoMenu}" Size="20" />
+                    </Button.ImageSource>
+                </Button>
+
+                <Button x:Name="ConfiguracoesButton"
+                        Text="Configurações"
+                        Style="{StaticResource BotaoMenuStyle}"
+                        Clicked="OnMenuButtonClicked">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE713;"
+                                         Color="{StaticResource TextoMenu}" Size="20" />
+                    </Button.ImageSource>
+                </Button>
+            </VerticalStackLayout>
+
+            <!-- Rodapé do menu -->
+            <Label x:Name="VersaoLabel"
+                   Grid.Row="2"
+                   Text="Minha Agenda · v1.0"
+                   FontSize="12"
+                   TextColor="#BFAE9F"
+                   Margin="20,0,0,16" />
+        </Grid>
+
+        <!-- ================= CABEÇALHO + CONTEÚDO ================= -->
+        <Grid x:Name="PrincipalGrid"
+              Grid.Column="1"
+              RowDefinitions="72,*">
+
+            <!-- Cabeçalho -->
+            <Grid x:Name="CabecalhoGrid"
+                  Grid.Row="0"
+                  ColumnDefinitions="*,Auto,Auto,Auto"
+                  ColumnSpacing="12"
+                  Padding="24,0"
+                  BackgroundColor="White">
+
+                <Label x:Name="TituloSecaoLabel"
+                       Grid.Column="0"
+                       Text="Calendário"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextoPrincipal}"
+                       VerticalOptions="Center" />
+
+                <Label x:Name="DataAtualLabel"
+                       Grid.Column="1"
+                       FontSize="14"
+                       TextColor="{StaticResource TextoSecundario}"
+                       VerticalOptions="Center" />
+
+                <Button x:Name="LembretesButton"
+                        Grid.Column="2"
+                        Style="{StaticResource BotaoIconeStyle}"
+                        SemanticProperties.Description="Lembretes"
+                        Clicked="OnLembretesButtonClicked">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xEA8F;"
+                                         Color="{StaticResource TextoPrincipal}" Size="20" />
+                    </Button.ImageSource>
+                </Button>
+
+                <Button x:Name="NovoItemButton"
+                        Grid.Column="3"
+                        Text="Novo item"
+                        Style="{StaticResource BotaoPrimarioStyle}"
+                        Clicked="OnNovoItemButtonClicked">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE710;"
+                                         Color="White" Size="16" />
+                    </Button.ImageSource>
+                </Button>
+
+                <!-- Linha fina separando cabeçalho e conteúdo -->
+                <BoxView Grid.ColumnSpan="4"
+                         HeightRequest="1"
+                         VerticalOptions="End"
+                         Color="#E6DDD5" />
+            </Grid>
+
+            <!-- Área central de conteúdo (uma seção visível por vez) -->
+            <Grid x:Name="AreaConteudoGrid"
+                  Grid.Row="1"
+                  Padding="24">
+
+                <Border x:Name="CalendarioView" Style="{StaticResource CartaoStyle}">
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="44"
+                               TextColor="{StaticResource AzulPrincipal}" HorizontalOptions="Center" />
+                        <Label Text="Calendário do mês" FontSize="22" FontAttributes="Bold"
+                               TextColor="{StaticResource TextoPrincipal}" HorizontalOptions="Center" />
+                        <Label Text="Aqui ficarão a grade mensal e o painel com as tarefas e eventos do dia selecionado."
+                               FontSize="14" TextColor="{StaticResource TextoSecundario}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border x:Name="TarefasView" Style="{StaticResource CartaoStyle}" IsVisible="False">
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="44"
+                               TextColor="{StaticResource AzulPrincipal}" HorizontalOptions="Center" />
+                        <Label Text="Lista de tarefas" FontSize="22" FontAttributes="Bold"
+                               TextColor="{StaticResource TextoPrincipal}" HorizontalOptions="Center" />
+                        <Label Text="Aqui ficarão a busca, os filtros e a lista completa de tarefas."
+                               FontSize="14" TextColor="{StaticResource TextoSecundario}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border x:Name="ConfiguracoesView" Style="{StaticResource CartaoStyle}" IsVisible="False">
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="44"
+                               TextColor="{StaticResource AzulPrincipal}" HorizontalOptions="Center" />
+                        <Label Text="Preferências" FontSize="22" FontAttributes="Bold"
+                               TextColor="{StaticResource TextoPrincipal}" HorizontalOptions="Center" />
+                        <Label Text="Aqui ficarão tema, antecedência padrão do alarme e primeiro dia da semana."
+                               FontSize="14" TextColor="{StaticResource TextoSecundario}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
