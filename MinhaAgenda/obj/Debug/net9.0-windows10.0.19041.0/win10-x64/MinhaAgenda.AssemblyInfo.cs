@@ -18,7 +18,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MinhaAgenda")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+40c0b22d355844ffa558884ed5e2083665621f14")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+ae38b0c900cba7b2e36d0519e2fea4f19cefb38f")]
 [assembly: System.Reflection.AssemblyProductAttribute("MinhaAgenda")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MinhaAgenda")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

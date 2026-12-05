@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MinhaAgenda.CalendarioMesView">
+
+    <ContentView.Resources>
+        <ResourceDictionary>
+
+            <!-- ===== CORES ===== -->
+            <Color x:Key="AzulPrincipal">#2563C9</Color>
+            <Color x:Key="TextoPrincipal">#3B2A20</Color>
+            <Color x:Key="TextoSecundario">#6B5A4E</Color>
+            <Color x:Key="FundoCampo">#FBF8F5</Color>
+            <Color x:Key="BordaBotao">#DCCFC4</Color>
+            <Color x:Key="ErroVermelho">#B3261E</Color>
+            <SolidColorBrush x:Key="BordaCartaoBrush" Color="#E6DDD5" />
+
+            <LinearGradientBrush x:Key="GradienteAzulBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#2F72DC" Offset="0" />
+                <GradientStop Color="#1F55B3" Offset="1" />
+            </LinearGradientBrush>
+
+            <!-- ===== BOTÕES ===== -->
+            <Style x:Key="BotaoBaseStyle" TargetType="Button">
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="44" />
+                <Setter Property="Padding" Value="18,0" />
+                <Setter Property="ContentLayout" Value="Left,8" />
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="Opacity" Value="0.92" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="0.97" />
+                                    <Setter Property="Opacity" Value="0.85" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <Style x:Key="BotaoPrimarioStyle" TargetType="Button" BasedOn="{StaticResource BotaoBaseStyle}">
+                <Setter Property="Background" Value="{StaticResource GradienteAzulBrush}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#2563C9" Opacity="0.30" Radius="12" Offset="0,4" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="BotaoSecundarioStyle" TargetType="Button" BasedOn="{StaticResource BotaoBaseStyle}">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="TextColor" Value="{StaticResource TextoPrincipal}" />
+                <Setter Property="BorderColor" Value="{StaticResource BordaBotao}" />
+                <Setter Property="BorderWidth" Value="1" />
+            </Style>
+
+            <Style x:Key="BotaoPerigoStyle" TargetType="Button" BasedOn="{StaticResource BotaoSecundarioStyle}">
+                <Setter Property="TextColor" Value="{StaticResource ErroVermelho}" />
+                <Setter Property="BorderColor" Value="#E7BDB6" />
+            </Style>
+
+            <Style x:Key="BotaoIconeStyle" TargetType="Button" BasedOn="{StaticResource BotaoSecundarioStyle}">
+                <Setter Property="WidthRequest" Value="36" />
+                <Setter Property="HeightRequest" Value="36" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="0" />
+            </Style>
+
+            <!-- ===== CARTÃO E TEXTOS ===== -->
+            <Style x:Key="CartaoStyle" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="Stroke" Value="{StaticResource BordaCartaoBrush}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="20" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#3B2A20" Opacity="0.10" Radius="18" Offset="0,6" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="DiaSemanaStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource TextoSecundario}" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+            </Style>
+
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <!-- ===== GRID RAIZ: linha 0 = barra superior | linha 1 = calendário + painel do dia ===== -->
+    <Grid x:Name="RaizCalendarioGrid"
+          RowDefinitions="Auto,*"
+          RowSpacing="20">
+
+        <!-- ================= BARRA SUPERIOR ================= -->
+        <Grid x:Name="BarraSuperiorGrid"
+              Grid.Row="0"
+              ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto"
+              ColumnSpacing="12">
+
+            <Label x:Name="MesAnoLabel"
+                   Grid.Column="0"
+                   WidthRequest="260"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextoPrincipal}"
+                   VerticalOptions="Center" />
+
+            <Button x:Name="MesAnteriorButton"
+                    Grid.Column="1"
+                    Style="{StaticResource BotaoIconeStyle}"
+                    SemanticProperties.Description="Mês anterior"
+                    Clicked="OnMesAnteriorButtonClicked">
+                <Button.ImageSource>
+                    <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE76B;"
+                                     Color="{StaticResource TextoPrincipal}" Size="16" />
+                </Button.ImageSource>
+            </Button>
+
+            <Button x:Name="ProximoMesButton"
+                    Grid.Column="2"
+                    Style="{StaticResource BotaoIconeStyle}"
+                    SemanticProperties.Description="Próximo mês"
+                    Clicked="OnProximoMesButtonClicked">
+                <Button.ImageSource>
+                    <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE76C;"
+                                     Color="{StaticResource TextoPrincipal}" Size="16" />
+                </Button.ImageSource>
+            </Button>
+
+            <Button x:Name="HojeButton"
+                    Grid.Column="3"
+                    Text="Hoje"
+                    Style="{StaticResource BotaoSecundarioStyle}"
+                    Clicked="OnHojeButtonClicked" />
+
+            <Button x:Name="NovoItemButton"
+                    Grid.Column="5"
+                    Text="Novo item"
+                    Style="{StaticResource BotaoPrimarioStyle}"
+                    Clicked="OnNovoItemButtonClicked">
+                <Button.ImageSource>
+                    <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE710;"
+                                     Color="White" Size="16" />
+                </Button.ImageSource>
+            </Button>
+        </Grid>
+
+        <!-- ================= CALENDÁRIO + PAINEL DO DIA ================= -->
+        <Grid x:Name="ConteudoCalendarioGrid"
+              Grid.Row="1"
+              ColumnDefinitions="*,360"
+              ColumnSpacing="24">
+
+            <!-- Cartão do calendário -->
+            <Border x:Name="CalendarioCard"
+                    Grid.Column="0"
+                    Style="{StaticResource CartaoStyle}"
+                    Padding="20">
+
+                <Grid RowDefinitions="Auto,*" RowSpacing="8">
+
+                    <!-- Cabeçalho dos dias da semana -->
+                    <Grid x:Name="SemanaGrid"
+                          Grid.Row="0"
+                          ColumnDefinitions="*,*,*,*,*,*,*"
+                          ColumnSpacing="6">
+                        <Label Grid.Column="0" Text="Dom" Style="{StaticResource DiaSemanaStyle}" />
+                        <Label Grid.Column="1" Text="Seg" Style="{StaticResource DiaSemanaStyle}" />
+                        <Label Grid.Column="2" Text="Ter" Style="{StaticResource DiaSemanaStyle}" />
+                        <Label Grid.Column="3" Text="Qua" Style="{StaticResource DiaSemanaStyle}" />
+                        <Label Grid.Column="4" Text="Qui" Style="{StaticResource DiaSemanaStyle}" />
+                        <Label Grid.Column="5" Text="Sex" Style="{StaticResource DiaSemanaStyle}" />
+                        <Label Grid.Column="6" Text="Sáb" Style="{StaticResource DiaSemanaStyle}" />
+                    </Grid>
+
+                    <!-- Grade dos dias: as linhas e as células são criadas no code-behind -->
+                    <Grid x:Name="DiasGrid"
+                          Grid.Row="1"
+                          ColumnDefinitions="*,*,*,*,*,*,*"
+                          ColumnSpacing="6"
+                          RowSpacing="6" />
+                </Grid>
+            </Border>
+
+            <!-- Painel do dia selecionado -->
+            <Border x:Name="PainelDiaBorder"
+                    Grid.Column="1"
+                    Style="{StaticResource CartaoStyle}"
+                    Padding="24">
+
+                <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="10">
+
+                    <Label x:Name="DiaSelecionadoLabel"
+                           Grid.Row="0"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextoPrincipal}" />
+
+                    <Label x:Name="ResumoDiaLabel"
+                           Grid.Row="1"
+                           FontSize="13"
+                           TextColor="{StaticResource TextoSecundario}" />
+
+                    <!-- Lista de itens do dia (cartões criados no code-behind) -->
+                    <ScrollView x:Name="ItensDiaScroll" Grid.Row="2">
+                        <VerticalStackLayout x:Name="ItensDiaStack" Spacing="10" />
+                    </ScrollView>
+
+                    <!-- Detalhes do item clicado -->
+                    <Border x:Name="DetalhesBorder"
+                            Grid.Row="3"
+                            IsVisible="False"
+                            BackgroundColor="{StaticResource FundoCampo}"
+                            Stroke="{StaticResource BordaCartaoBrush}"
+                            StrokeThickness="1"
+                            Padding="14">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Detalhes"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextoSecundario}" />
+                            <Label x:Name="DetalhesTituloLabel"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextoPrincipal}" />
+                            <ContentView x:Name="DetalhesPilulaHost" HorizontalOptions="Start" />
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="&#xE121;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       TextColor="{StaticResource AzulPrincipal}" VerticalOptions="Center" />
+                                <Label x:Name="DetalhesQuandoLabel"
+                                       FontSize="13"
+                                       TextColor="{StaticResource TextoPrincipal}"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <Label x:Name="DetalhesDescricaoLabel"
+                                   FontSize="14"
+                                   TextColor="{StaticResource TextoPrincipal}" />
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="&#xEA8F;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       TextColor="{StaticResource AzulPrincipal}" VerticalOptions="Center" />
+                                <Label x:Name="DetalhesAlarmeLabel"
+                                       FontSize="13"
+                                       TextColor="{StaticResource TextoSecundario}"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <!-- Ações do item selecionado -->
+                            <Grid x:Name="DetalhesAcoesGrid"
+                                  ColumnDefinitions="*,*"
+                                  ColumnSpacing="8"
+                                  Margin="0,6,0,0">
+                                <Button x:Name="EditarItemButton"
+                                        Grid.Column="0"
+                                        Text="Editar"
+                                        Style="{StaticResource BotaoSecundarioStyle}"
+                                        HeightRequest="38"
+                                        Padding="10,0"
+                                        Clicked="OnEditarItemButtonClicked">
+                                    <Button.ImageSource>
+                                        <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE70F;"
+                                                         Color="{StaticResource TextoPrincipal}" Size="14" />
+                                    </Button.ImageSource>
+                                </Button>
+                                <Button x:Name="ExcluirItemButton"
+                                        Grid.Column="1"
+                                        Text="Excluir"
+                                        Style="{StaticResource BotaoPerigoStyle}"
+                                        HeightRequest="38"
+                                        Padding="10,0"
+                                        Clicked="OnExcluirItemButtonClicked">
+                                    <Button.ImageSource>
+                                        <FontImageSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE74D;"
+                                                         Color="{StaticResource ErroVermelho}" Size="14" />
+                                    </Button.ImageSource>
+                                </Button>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Legenda de cores (criada no code-behind) -->
+                    <FlexLayout x:Name="LegendaFlex"
+                                Grid.Row="4"
+                                Wrap="Wrap" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentView>

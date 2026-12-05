@@ -7,6 +7,9 @@ public partial class MainPage : ContentPage
     // Liga cada botão do menu ao seu título e à sua área de conteúdo.
     private readonly Dictionary<Button, (string Titulo, View Conteudo)> _secoes;
 
+    private Button? _botaoAtivo;
+    private bool _janelaConfigurada;
+
     public MainPage()
     {
         InitializeComponent();
@@ -19,38 +22,69 @@ public partial class MainPage : ContentPage
         };
 
         DataAtualLabel.Text = ObterDataAtualFormatada();
-        MostrarSecao(CalendarioButton);
+
+        ConfigurarEfeitosDoMenu();
+        MostrarSecao(CalendarioButton, animar: false);
     }
 
     protected override void OnAppearing()
     {
         base.OnAppearing();
 
-        // Tamanho mínimo da janela no desktop, para o layout não quebrar.
-        if (Window is not null)
+        if (Window is null)
+            return;
+
+        // Tamanho mínimo para o layout não quebrar
+        Window.MinimumWidth = 1000;
+        Window.MinimumHeight = 650;
+
+        // Tamanho inicial confortável (só na primeira vez)
+        if (!_janelaConfigurada)
         {
-            Window.MinimumWidth = 1000;
-            Window.MinimumHeight = 650;
+            Window.Width = 1280;
+            Window.Height = 800;
+            _janelaConfigurada = true;
+        }
+    }
+
+    // ---------- Efeito ao passar o mouse nos botões do menu ----------
+    private void ConfigurarEfeitosDoMenu()
+    {
+        var corHover = (Color)Resources["MarromMedio"];
+
+        foreach (var botao in _secoes.Keys)
+        {
+            var ponteiro = new PointerGestureRecognizer();
+
+            ponteiro.PointerEntered += (_, _) =>
+            {
+                if (botao != _botaoAtivo)
+                    botao.BackgroundColor = corHover;
+            };
+
+            ponteiro.PointerExited += (_, _) =>
+            {
+                if (botao != _botaoAtivo)
+                    botao.BackgroundColor = Colors.Transparent;
+            };
+
+            botao.GestureRecognizers.Add(ponteiro);
         }
     }
 
     // ---------- Navegação ----------
-    private async void OnMenuButtonClicked(object? sender, EventArgs e)
+    private void OnMenuButtonClicked(object? sender, EventArgs e)
     {
-        if (sender == CalendarioButton)
-        {
-            await Navigation.PushModalAsync(new CalendarPage());
-            return;
-        }
-
         if (sender is Button botao)
             MostrarSecao(botao);
     }
 
-    private void MostrarSecao(Button botaoSelecionado)
+    private void MostrarSecao(Button botaoSelecionado, bool animar = true)
     {
         var azul = (Color)Resources["AzulPrincipal"];
         var textoMenu = (Color)Resources["TextoMenu"];
+
+        _botaoAtivo = botaoSelecionado;
 
         foreach (var (botao, secao) in _secoes)
         {
@@ -60,8 +94,25 @@ public partial class MainPage : ContentPage
             botao.TextColor = ativo ? Colors.White : textoMenu;
             secao.Conteudo.IsVisible = ativo;
 
-            if (ativo)
-                TituloSecaoLabel.Text = secao.Titulo;
+            if (!ativo)
+                continue;
+
+            TituloSecaoLabel.Text = secao.Titulo;
+
+            // Animação simples: o conteúdo aparece subindo suavemente
+            if (animar)
+            {
+                secao.Conteudo.Opacity = 0;
+                secao.Conteudo.TranslationY = 12;
+                _ = Task.WhenAll(
+                    secao.Conteudo.FadeTo(1, 220, Easing.CubicOut),
+                    secao.Conteudo.TranslateTo(0, 0, 220, Easing.CubicOut));
+            }
+            else
+            {
+                secao.Conteudo.Opacity = 1;
+                secao.Conteudo.TranslationY = 0;
+            }
         }
     }
 
@@ -73,9 +124,23 @@ public partial class MainPage : ContentPage
 
     private async void OnLembretesButtonClicked(object? sender, EventArgs e)
     {
-        await DisplayAlert("Lembretes",
-            "A lista de lembretes será feita nas próximas etapas.",
-            "OK");
+        var proximos = AgendaRepositorio.ObterLembretesFuturos(6);
+
+        if (proximos.Count == 0)
+        {
+            await DisplayAlert("Lembretes", "Você não tem alarmes programados.", "OK");
+            return;
+        }
+
+        var textos = proximos
+            .Select(i => $"{i.HorarioDoAlarme!.Value:dd/MM HH:mm} · {i.Titulo} ({i.Alarme})")
+            .ToArray();
+
+        string escolha = await DisplayActionSheet("Próximos lembretes (toque para editar)", "Fechar", null, textos);
+
+        int indice = Array.IndexOf(textos, escolha);
+        if (indice >= 0)
+            await Navigation.PushModalAsync(new ItemFormPage(proximos[indice]));
     }
 
     // ---------- Auxiliares ----------

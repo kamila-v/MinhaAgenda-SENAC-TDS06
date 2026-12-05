@@ -26140,11 +26140,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\kamila.varaujo\\Documents\\UC7\\MinhaAgenda\\MinhaAgenda\\MinhaAgenda.csproj",
+      "projectUniqueName": "C:\\Users\\kamila.varaujo\\Documents\\UC6\\MinhaAgenda\\MinhaAgenda\\MinhaAgenda.csproj",
       "projectName": "MinhaAgenda",
-      "projectPath": "C:\\Users\\kamila.varaujo\\Documents\\UC7\\MinhaAgenda\\MinhaAgenda\\MinhaAgenda.csproj",
+      "projectPath": "C:\\Users\\kamila.varaujo\\Documents\\UC6\\MinhaAgenda\\MinhaAgenda\\MinhaAgenda.csproj",
       "packagesPath": "C:\\Users\\kamila.varaujo\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\kamila.varaujo\\Documents\\UC7\\MinhaAgenda\\MinhaAgenda\\obj\\",
+      "outputPath": "C:\\Users\\kamila.varaujo\\Documents\\UC6\\MinhaAgenda\\MinhaAgenda\\obj\\",
       "projectStyle": "PackageReference",
       "crossTargeting": true,
       "fallbackFolders": [

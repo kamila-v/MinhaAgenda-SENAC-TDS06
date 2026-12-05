@@ -14,11 +14,17 @@
             <Color x:Key="FundoPagina">#F7F3EF</Color>
             <Color x:Key="FundoCampo">#FBF8F5</Color>
             <Color x:Key="FundoSegmento">#F1EAE3</Color>
+            <Color x:Key="AzulClaro">#E3EDFB</Color>
             <Color x:Key="TextoPrincipal">#3B2A20</Color>
             <Color x:Key="TextoSecundario">#6B5A4E</Color>
             <Color x:Key="ErroVermelho">#B3261E</Color>
             <Color x:Key="BordaBotao">#DCCFC4</Color>
             <SolidColorBrush x:Key="BordaCartaoBrush" Color="#E6DDD5" />
+
+            <LinearGradientBrush x:Key="GradienteAzulBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#2F72DC" Offset="0" />
+                <GradientStop Color="#1F55B3" Offset="1" />
+            </LinearGradientBrush>
 
             <!-- ===== BOTÕES ===== -->
             <Style x:Key="BotaoBaseStyle" TargetType="Button">
@@ -34,6 +40,12 @@
                             <VisualState x:Name="Normal" />
                             <VisualState x:Name="PointerOver">
                                 <VisualState.Setters>
+                                    <Setter Property="Opacity" Value="0.92" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="0.97" />
                                     <Setter Property="Opacity" Value="0.85" />
                                 </VisualState.Setters>
                             </VisualState>
@@ -43,8 +55,13 @@
             </Style>
 
             <Style x:Key="BotaoPrimarioStyle" TargetType="Button" BasedOn="{StaticResource BotaoBaseStyle}">
-                <Setter Property="BackgroundColor" Value="{StaticResource AzulPrincipal}" />
+                <Setter Property="Background" Value="{StaticResource GradienteAzulBrush}" />
                 <Setter Property="TextColor" Value="White" />
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#2563C9" Opacity="0.30" Radius="12" Offset="0,4" />
+                    </Setter.Value>
+                </Setter>
             </Style>
 
             <Style x:Key="BotaoSecundarioStyle" TargetType="Button" BasedOn="{StaticResource BotaoBaseStyle}">
@@ -62,14 +79,26 @@
             </Style>
 
             <!-- ===== CARTÃO, RÓTULOS, CAMPOS E ERROS ===== -->
+            <Style x:Key="BotaoOpcaoStyle" TargetType="Button" BasedOn="{StaticResource BotaoSecundarioStyle}">
+                <Setter Property="HeightRequest" Value="36" />
+                <Setter Property="CornerRadius" Value="18" />
+                <Setter Property="Padding" Value="16,0" />
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+
             <Style x:Key="CartaoStyle" TargetType="Border">
                 <Setter Property="BackgroundColor" Value="White" />
                 <Setter Property="Stroke" Value="{StaticResource BordaCartaoBrush}" />
                 <Setter Property="StrokeThickness" Value="1" />
-                <Setter Property="Padding" Value="32" />
+                <Setter Property="Padding" Value="36" />
                 <Setter Property="StrokeShape">
                     <Setter.Value>
-                        <RoundRectangle CornerRadius="20" />
+                        <RoundRectangle CornerRadius="24" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#3B2A20" Opacity="0.10" Radius="18" Offset="0,6" />
                     </Setter.Value>
                 </Setter>
             </Style>
@@ -109,25 +138,44 @@
                     WidthRequest="640"
                     HorizontalOptions="Center"
                     VerticalOptions="Start"
-                    Margin="0,8">
+                    Margin="8,8,8,28">
 
                 <!-- Grid do formulário: uma linha por bloco -->
                 <Grid x:Name="FormularioGrid"
-                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
-                      RowSpacing="20">
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                      RowSpacing="18">
 
                     <!-- Linha 0: título da tela -->
-                    <VerticalStackLayout x:Name="CabecalhoStack" Grid.Row="0" Spacing="4">
-                        <Label x:Name="TituloPaginaLabel"
+                    <Grid x:Name="CabecalhoGrid" Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                        <Border x:Name="CabecalhoIconeBorder"
+                                Grid.Column="0"
+                                WidthRequest="52"
+                                HeightRequest="52"
+                                BackgroundColor="{StaticResource AzulClaro}"
+                                StrokeThickness="0"
+                                VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+                            <Label Text="&#xE787;"
+                                   FontFamily="Segoe MDL2 Assets"
+                                   FontSize="24"
+                                   TextColor="{StaticResource AzulPrincipal}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout x:Name="CabecalhoStack" Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                            <Label x:Name="TituloPaginaLabel"
                                Text="Novo item"
                                FontSize="26"
                                FontAttributes="Bold"
                                TextColor="{StaticResource TextoPrincipal}" />
-                        <Label x:Name="SubtituloPaginaLabel"
+                            <Label x:Name="SubtituloPaginaLabel"
                                Text="Preencha os dados abaixo e clique em Salvar."
                                FontSize="14"
                                TextColor="{StaticResource TextoSecundario}" />
-                    </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
 
                     <!-- Linha 1: tipo (Tarefa | Evento) -->
                     <VerticalStackLayout x:Name="TipoStack" Grid.Row="1" Spacing="6">
@@ -206,26 +254,84 @@
                     </VerticalStackLayout>
 
                     <!-- Linha 4: data -->
-                    <VerticalStackLayout x:Name="DataStack" Grid.Row="4" Spacing="6">
-                        <Label Text="Data" Style="{StaticResource RotuloCampoStyle}" />
-                        <DatePicker x:Name="DataDatePicker"
+                    <Grid x:Name="DataHoraGrid" Grid.Row="4" ColumnDefinitions="Auto,Auto" ColumnSpacing="20">
+                        <VerticalStackLayout x:Name="DataStack" Grid.Column="0" Spacing="6">
+                            <Label Text="Data" Style="{StaticResource RotuloCampoStyle}" />
+                            <DatePicker x:Name="DataDatePicker"
                                     Format="dd/MM/yyyy"
                                     WidthRequest="220"
                                     HorizontalOptions="Start"
                                     TextColor="{StaticResource TextoPrincipal}"
                                     DateSelected="OnDataSelected" />
-                        <Label x:Name="DataErroLabel" Style="{StaticResource ErroCampoStyle}" />
+                            <Label x:Name="DataErroLabel" Style="{StaticResource ErroCampoStyle}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout x:Name="HorarioStack" Grid.Column="1" Spacing="6">
+                            <Label Text="Horário" Style="{StaticResource RotuloCampoStyle}" />
+                            <TimePicker x:Name="HoraTimePicker"
+                                    Format="HH:mm"
+                                    WidthRequest="140"
+                                    HorizontalOptions="Start"
+                                    TextColor="{StaticResource TextoPrincipal}"
+                                    PropertyChanged="OnHoraTimePickerPropertyChanged" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Linha 5: prioridade (só para tarefa) -->
+                    <VerticalStackLayout x:Name="PrioridadeStack" Grid.Row="5" Spacing="6">
+                        <Label Text="Prioridade" Style="{StaticResource RotuloCampoStyle}" />
+                        <HorizontalStackLayout Spacing="8">
+                            <Button x:Name="PrioridadeBaixaButton" Text="▼ Baixa"
+                                    Style="{StaticResource BotaoOpcaoStyle}"
+                                    Clicked="OnPrioridadeButtonClicked" />
+                            <Button x:Name="PrioridadeMediaButton" Text="● Média"
+                                    Style="{StaticResource BotaoOpcaoStyle}"
+                                    Clicked="OnPrioridadeButtonClicked" />
+                            <Button x:Name="PrioridadeAltaButton" Text="▲ Alta"
+                                    Style="{StaticResource BotaoOpcaoStyle}"
+                                    Clicked="OnPrioridadeButtonClicked" />
+                        </HorizontalStackLayout>
+                        <Label x:Name="PrioridadeErroLabel" Style="{StaticResource ErroCampoStyle}" />
                     </VerticalStackLayout>
+
+                    <!-- Linha 6: alarme (tarefa e evento) -->
+                    <Grid x:Name="AlarmeGrid" Grid.Row="6" ColumnDefinitions="Auto,*" ColumnSpacing="24">
+                        <VerticalStackLayout x:Name="AlarmeSwitchStack" Grid.Column="0" Spacing="6">
+                            <Label Text="Alarme" Style="{StaticResource RotuloCampoStyle}" />
+                            <HorizontalStackLayout Spacing="10" HeightRequest="44">
+                                <Switch x:Name="AlarmeSwitch"
+                                        OnColor="{StaticResource AzulPrincipal}"
+                                        VerticalOptions="Center"
+                                        Toggled="OnAlarmeSwitchToggled" />
+                                <Label x:Name="AlarmeStatusLabel"
+                                       Text="Desativado"
+                                       FontSize="14"
+                                       TextColor="{StaticResource TextoSecundario}"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout x:Name="AlarmeAntecedenciaStack" Grid.Column="1" Spacing="6" IsVisible="False">
+                            <Label Text="Avisar com antecedência" Style="{StaticResource RotuloCampoStyle}" />
+                            <Picker x:Name="AlarmeAntecedenciaPicker"
+                                    Title="Selecione"
+                                    WidthRequest="240"
+                                    HorizontalOptions="Start"
+                                    TextColor="{StaticResource TextoPrincipal}"
+                                    SelectedIndexChanged="OnAlarmeAntecedenciaChanged" />
+                            <Label x:Name="AlarmeErroLabel" Style="{StaticResource ErroCampoStyle}" />
+                        </VerticalStackLayout>
+                    </Grid>
 
                     <!-- Linha 5: separador -->
                     <BoxView x:Name="SeparadorBox"
-                             Grid.Row="5"
+                             Grid.Row="7"
                              HeightRequest="1"
                              Color="#E6DDD5" />
 
                     <!-- Linha 6: botões -->
                     <Grid x:Name="BotoesGrid"
-                          Grid.Row="6"
+                          Grid.Row="8"
                           ColumnDefinitions="Auto,Auto,*,Auto,Auto"
                           ColumnSpacing="10">
 

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "+wtK7YkV/Qg=",
+  "dgSpecHash": "oGuFwyrJgSs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\kamila.varaujo\\Documents\\UC7\\MinhaAgenda\\MinhaAgenda\\MinhaAgenda.csproj",
+  "projectFilePath": "C:\\Users\\kamila.varaujo\\Documents\\UC6\\MinhaAgenda\\MinhaAgenda\\MinhaAgenda.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\kamila.varaujo\\.nuget\\packages\\googlegson\\2.13.0.1\\googlegson.2.13.0.1.nupkg.sha512",
     "C:\\Users\\kamila.varaujo\\.nuget\\packages\\microsoft.extensions.configuration\\9.0.8\\microsoft.extensions.configuration.9.0.8.nupkg.sha512",
